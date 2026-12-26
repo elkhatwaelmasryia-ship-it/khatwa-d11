@@ -899,7 +899,7 @@ function cover(c, size){
     <span class="cv-no">${c.no}</span>
     <div class="cv-foot">
       <span class="cv-price">${c.free?L('مجاني','Free'):num(c.price)+' ج.م'}</span>
-      <span class="cv-rate">${icon('starF')} ${c.rating.toFixed(1)} · ${c.lessons} ${L('درس','lessons')}</span>
+      <span class="cv-rate" style="color:#fff">${icon('starF')} ${c.rating.toFixed(1)} · ${c.lessons} ${L('درس','lessons')}</span>
     </div>
   </a>`;
 }
@@ -1097,7 +1097,7 @@ VIEWS.course = r => {
         <span class="bm ${S.saved.includes(c.id)?'on':''}" role="button" tabindex="0" data-act="save" data-id="${c.id}">${icon(S.saved.includes(c.id)?'bmF':'bm')}</span>
       </div>
       <div class="row-b" style="position:relative;z-index:1">
-        <span class="cv-rate">${icon('starF')} ${c.rating.toFixed(1)} <span style="opacity:.65;margin-inline-start:4px">(${c.ratings})</span></span>
+        <span class="cv-rate" style="color:#fff">${icon('starF')} ${c.rating.toFixed(1)} <span style="opacity:.65;margin-inline-start:4px">(${c.ratings})</span></span>
         <span class="cv-meta">${c.lessons} ${L('درس','lessons')}</span>
       </div>
     </div>
