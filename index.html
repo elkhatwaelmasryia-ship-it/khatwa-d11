@@ -1097,7 +1097,7 @@ VIEWS.course = r => {
         <span class="bm ${S.saved.includes(c.id)?'on':''}" role="button" tabindex="0" data-act="save" data-id="${c.id}">${icon(S.saved.includes(c.id)?'bmF':'bm')}</span>
       </div>
       <div class="row-b" style="position:relative;z-index:1">
-        <span class="cv-meta">${stars(c.rating)} <span style="opacity:.7">(${c.ratings})</span></span>
+        <span class="cv-rate">${icon('starF')} ${c.rating.toFixed(1)} <span style="opacity:.65;margin-inline-start:4px">(${c.ratings})</span></span>
         <span class="cv-meta">${c.lessons} ${L('درس','lessons')}</span>
       </div>
     </div>
@@ -1274,7 +1274,7 @@ VIEWS.quiz = r => {
     <div class="h2" style="margin-top:10px;line-height:1.5">${L(q.ar,q.en)}</div>
   </div>
   <div style="margin-top:16px">
-    ${q.o.map((o,k) => `<button class="qopt ${chosen===k?'on':''}" data-act="answer" data-k="${k}">
+    ${q.o.map((o,k) => `<button class="qopt ${chosen===k?'on':''}" data-act="answer" data-k="${k}" data-id="${r.params[0]}">
       <span class="k">${['أ','ب','ج','د'][k]}</span><span class="grow">${L(o[0],o[1])}</span>
       ${chosen===k?`<span style="color:var(--accent)">${icon('check')}</span>`:''}
     </button>`).join('')}
